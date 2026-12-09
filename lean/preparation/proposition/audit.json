@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Relabeling the paper’s one-based basis indices by Fin preserves the sums and cardinalities. The dimension three is included on each axis.",
+      "clause": "coordinates",
+      "conclusion": "Every tensor to which the inequality applies has exactly the coordinate type used by the three contraction maps and the coordinate support.",
+      "definitions": "The tensor product basis in Eq. (1) identifies a vector with its coordinates. Lean represents the coordinates by a function from the product of the three finite index sets to the complex numbers.",
+      "dependencies": "The identification uses Eq. (1) on page 4 and the finite product type in Target.lean. All coordinate entries lie in the complex scalar field.",
+      "hypotheses": "The lower-bound statement uses three natural-number dimensions, each at least three. The chosen basis has one coordinate per index triple and imposes no norm condition.",
+      "nonvacuity": "The frozen coordinate domain includes the dimension triple (3, 3, 7) of the fixed upstream witness and the equal triple (3, 3, 3) in Table XII.",
+      "quantifiers": "Each dimension triple determines a space of arrays with one complex entry for every index triple, and the target quantifies over every array in that space.",
+      "scope_and_credit": "The coordinate model is Buniy, Feger and Kephart’s product-basis expansion specialized to three factors. Lean encodes the expansion by its array of coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The left side of (A3) in the v1 transcript reads w_j under a sum over k. Its expanded right side and the cyclic form of (A1) and (A2) identify w_k as the intended multiplier, as in the manuscript and flat3.",
+      "clause": "single-factor-kernels",
+      "conclusion": "The three resulting kernel dimensions are exactly the invariants n₁, n₂ and n₃ used in the maximally entangled class condition.",
+      "definitions": "The maps sum the tensor coefficient times one entry of the argument along the first, second or third axis. The three finrank definitions at Target.lean lines 63–70 take the complex dimensions of their kernels.",
+      "dependencies": "Appendix A on page 26 gives the contraction equations and the subsequent definitions of the kernel dimensions. Lean uses finite sums of projections and complex finrank.",
+      "hypotheses": "All three maps are complex-linear and use the same fixed product basis. The multiplier in each sum is indexed by that sum’s contracted axis.",
+      "nonvacuity": "The domains contain all vectors of the stated dimensions and every kernel contains the zero vector. A zero kernel gives a valid invariant value of zero.",
+      "quantifiers": "For each fixed tensor, each contraction ranges over the full vector space of its contracted factor. Its output ranges over every pair of complementary indices.",
+      "scope_and_credit": "The source’s Appendix A illustrates these maps at equal dimensions. The manuscript carries the same contractions to the three separate factor index sets used by Conjecture III.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each retained index pair ranges over the full Cartesian square, including equal and unequal pairs. Each summation uses the actual sizes of its two complementary factors.",
+      "clause": "joint-kernel",
+      "conclusion": "The kernel of the product map consists exactly of the arrays that make every component of each block vanish, as in the three displayed equations.",
+      "definitions": "Each block sums over the two complementary coordinates. The product map joins the three blocks and n123 at Target.lean lines 72–73 takes the complex dimension of its kernel.",
+      "dependencies": "Appendix A, equations (A4)–(A6) and the kernel-dimension paragraph below them, gives the general contraction pattern and dimension convention.",
+      "hypotheses": "Both arrays have the same dimensions and the blocks for a fixed v act linearly on z over the complex numbers with ordinary multiplication.",
+      "nonvacuity": "The zero array is always in the joint kernel. The fourth invariant may be zero, which is among the values allowed by the definition.",
+      "quantifiers": "One array z must satisfy all three families at once. In each family the two retained indices vary independently over the same factor’s index set.",
+      "scope_and_credit": "Buniy, Feger and Kephart define the joint invariant through a simultaneous system. The frozen target makes its product-of-maps representation explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Ties are included by the weak inequalities. The target is conditional on a member and remains meaningful for dimension tuples with an empty class.",
+      "clause": "simultaneous-minima",
+      "conclusion": "The predicate InMEC singles out exactly the tensors in C_D as specified in Definition II.1 for the tripartite system.",
+      "definitions": "Membership is a conjunction of four weak inequalities under one universal comparison. This expresses all four invariants attaining their own minima simultaneously.",
+      "dependencies": "Definition II.1 on page 5 gives the simultaneous minimization. The four functions in Target.lean lines 63–73 supply the quantities compared.",
+      "hypotheses": "The comparison is over the entire coordinate space at the fixed dimensions. The class condition uses all three single-factor invariants and the joint invariant.",
+      "nonvacuity": "Table XII gives tripartite examples with defined shortest length, and the pinned upstream membership theorem gives a member at (3, 3, 7).",
+      "quantifiers": "For the same candidate v, compare each of its four coordinates in the invariant tuple with the corresponding invariant for every same-dimension tensor w.",
+      "scope_and_credit": "The minimization and class belong to the paper’s algebraic definition of maximal entanglement. The standalone general existence question is discussed separately on page 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero coefficients contribute zero to the count and every nonzero coefficient contributes one, independently of its value.",
+      "clause": "coordinate-length",
+      "conclusion": "The resulting natural number is the length used on the left of the manuscript’s greater-or-equal inequality.",
+      "definitions": "The length L(v) counts exactly the nonzero coefficients. Lean filters the finite universe of coordinate triples by a nonzero test and takes its cardinality.",
+      "dependencies": "Eq. (1) gives the basis coordinates and the paragraph before Eq. (2) on page 9 defines L(v) by the nonzero count.",
+      "hypotheses": "The product basis is fixed during the count. Each position has one complex scalar and the test is inequality with zero in that field.",
+      "nonvacuity": "The coordinate space contains arrays with nonempty support and the upstream witness provides a class member with support of cardinality nine.",
+      "quantifiers": "For a tensor of any admitted dimensions, examine one scalar coefficient for each coordinate in its chosen product basis.",
+      "scope_and_credit": "The paper distinguishes this basis-dependent count from the class minimum L_D in Eq. (2). The frozen inequality concerns the count for each individual member.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The triple (3, 3, 3) meets the hypotheses. Dimension two belongs to earlier clauses. The sum of the three admitted dimensions is at least nine, so natural-number subtraction by two agrees with ordinary subtraction.",
+      "clause": "universal-lower-bound",
+      "conclusion": "Eq. (2) and the equality in the third clause of Conjecture III.4 give L(v) ≥ d₁+d₂+d₃−2 for every member. Lean writes the same inequality with the bound on the left.",
+      "definitions": "The comparison uses coordinate support length and simultaneous invariant minimality. The class minimum L_D in the paper is the minimum of L(v) over such members.",
+      "dependencies": "The derivation uses the definition of the minimum on page 9 and the third clause on page 18. The text-level target correspondence is independent of the later Lean proof submission.",
+      "hypotheses": "The paper’s min(d₁,d₂,d₃) ≥ 3 is equivalent to the three Lean inequalities. Section III.B.1 declares permutation symmetry, so no ordering condition is required.",
+      "nonvacuity": "The fixed upstream result uses a member at (3, 3, 7), whose length is nine and whose proposed lower bound is eleven. Thus the hypotheses can be satisfied simultaneously.",
+      "quantifiers": "The statement ranges over every triple of natural-number dimensions satisfying all three thresholds and every tensor in the corresponding maximally entangled class.",
+      "scope_and_credit": "Buniy, Feger and Kephart proposed the minimum equality in v1. This target is its universal lower-bound implication. The separate upper-bound existence question and two dimension-two clauses lie outside it. TrureTuring supplied the later refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fcfb432bef739bb7e5a67563cfc0a82b720f5987f6fb3c68ddb71a0cf0445db8",
+  "repository": "lean4human/L4H-20261209-215151-0EAC-BFKTripartiteMECLengthLowerBound",
+  "reviewer_operation": "site-review-khCUIJoAKNoQ3J-huYV_1bRts90D1dsWHuBmyPt7mrA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README presents the all-dimensions-at-least-three lower-bound implication from the third clause of Conjecture III.4. Its coordinate model, three contractions, joint kernel, simultaneous class condition, coordinate count and universal inequality are anchored to the frozen Lean target. The paper defines the class minimum at Eq. (2), so its claimed equality entails the stated memberwise bound. The separate existence direction and the two dimension-two cases are outside this declared scope.",
+  "source_digest": "479307208da2e78f376baed73fd3fce5e35559f2b66e1a1269d0175f0ffebefe",
+  "target_id": "proposition"
+}

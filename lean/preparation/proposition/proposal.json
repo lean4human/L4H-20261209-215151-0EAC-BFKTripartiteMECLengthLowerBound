@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Write $D=(d_1,d_2,d_3)$ and let $v=(v_{ijk})$ be the coordinate array of a vector in $\\mathbb C^{d_1}\\otimes\\mathbb C^{d_2}\\otimes\\mathbb C^{d_3}$.",
+      "id": "coordinates",
+      "lean_fragment": "abbrev BFKTripartiteMEC.State (d1 d2 d3 : ℕ) :=\n  (Fin d1 × Fin d2 × Fin d3) → ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $n_1(v),n_2(v),n_3(v)$ as the dimensions of the kernels of the three complex-linear contractions\n\n$$x\\mapsto\\Bigl(\\sum_i v_{ijk}x_i\\Bigr)_{j,k},\\qquad y\\mapsto\\Bigl(\\sum_j v_{ijk}y_j\\Bigr)_{i,k},\\qquad w\\mapsto\\Bigl(\\sum_k v_{ijk}w_k\\Bigr)_{i,j}.$$",
+      "id": "single-factor-kernels",
+      "lean_fragment": "noncomputable def BFKTripartiteMEC.flat1 {d1 d2 d3 : ℕ} (v : BFKTripartiteMEC.State d1 d2 d3) :\n    (Fin d1 → ℂ) →ₗ[ℂ] ((Fin d2 × Fin d3) → ℂ) :=\n  LinearMap.pi fun (jk : Fin d2 × Fin d3) =>\n    ∑ i : Fin d1,\n      v (i, jk.1, jk.2) •\n        (LinearMap.proj i : (Fin d1 → ℂ) →ₗ[ℂ] ℂ)\n\nnoncomputable def BFKTripartiteMEC.flat2 {d1 d2 d3 : ℕ} (v : BFKTripartiteMEC.State d1 d2 d3) :\n    (Fin d2 → ℂ) →ₗ[ℂ] ((Fin d1 × Fin d3) → ℂ) :=\n  LinearMap.pi fun (ik : Fin d1 × Fin d3) =>\n    ∑ j : Fin d2,\n      v (ik.1, j, ik.2) •\n        (LinearMap.proj j : (Fin d2 → ℂ) →ₗ[ℂ] ℂ)\n\nnoncomputable def BFKTripartiteMEC.flat3 {d1 d2 d3 : ℕ} (v : BFKTripartiteMEC.State d1 d2 d3) :\n    (Fin d3 → ℂ) →ₗ[ℂ] ((Fin d1 × Fin d2) → ℂ) :=\n  LinearMap.pi fun (ij : Fin d1 × Fin d2) =>\n    ∑ k : Fin d3,\n      v (ij.1, ij.2, k) •\n        (LinearMap.proj k : (Fin d3 → ℂ) →ₗ[ℂ] ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $n_{1,2,3}(v)$ as the dimension of the space of complex arrays $z=(z_{ijk})$ satisfying all three families of equations\n\n$$\\sum_{j,k} v_{ajk}z_{bjk}=0,\\qquad \\sum_{i,k} v_{iak}z_{ibk}=0,\\qquad \\sum_{i,j} v_{ija}z_{ijb}=0.$$\n\nIn each family, $a$ and $b$ independently range over the indices of the factor being retained.",
+      "id": "joint-kernel",
+      "lean_fragment": "noncomputable def BFKTripartiteMEC.block1 {d1 d2 d3 : ℕ} (v : BFKTripartiteMEC.State d1 d2 d3) :\n    BFKTripartiteMEC.State d1 d2 d3 →ₗ[ℂ] ((Fin d1 × Fin d1) → ℂ) :=\n  LinearMap.pi fun (ab : Fin d1 × Fin d1) =>\n    ∑ j : Fin d2, ∑ k : Fin d3,\n      v (ab.1, j, k) •\n        (LinearMap.proj (ab.2, j, k) :\n          BFKTripartiteMEC.State d1 d2 d3 →ₗ[ℂ] ℂ)\n\nnoncomputable def BFKTripartiteMEC.block2 {d1 d2 d3 : ℕ} (v : BFKTripartiteMEC.State d1 d2 d3) :\n    BFKTripartiteMEC.State d1 d2 d3 →ₗ[ℂ] ((Fin d2 × Fin d2) → ℂ) :=\n  LinearMap.pi fun (ab : Fin d2 × Fin d2) =>\n    ∑ i : Fin d1, ∑ k : Fin d3,\n      v (i, ab.1, k) •\n        (LinearMap.proj (i, ab.2, k) :\n          BFKTripartiteMEC.State d1 d2 d3 →ₗ[ℂ] ℂ)\n\nnoncomputable def BFKTripartiteMEC.block3 {d1 d2 d3 : ℕ} (v : BFKTripartiteMEC.State d1 d2 d3) :\n    BFKTripartiteMEC.State d1 d2 d3 →ₗ[ℂ] ((Fin d3 × Fin d3) → ℂ) :=\n  LinearMap.pi fun (ab : Fin d3 × Fin d3) =>\n    ∑ i : Fin d1, ∑ j : Fin d2,\n      v (i, j, ab.1) •\n        (LinearMap.proj (i, j, ab.2) :\n          BFKTripartiteMEC.State d1 d2 d3 →ₗ[ℂ] ℂ)\n\nnoncomputable def BFKTripartiteMEC.joint {d1 d2 d3 : ℕ} (v : BFKTripartiteMEC.State d1 d2 d3) :\n    BFKTripartiteMEC.State d1 d2 d3 →ₗ[ℂ]\n      (((Fin d1 × Fin d1) → ℂ) ×\n        (((Fin d2 × Fin d2) → ℂ) ×\n          ((Fin d3 × Fin d3) → ℂ))) :=\n  (BFKTripartiteMEC.block1 v).prod ((BFKTripartiteMEC.block2 v).prod (BFKTripartiteMEC.block3 v))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The maximally entangled class $C_D$ consists of the vectors $v$ for which each of the four invariants is at most its corresponding value at every complex tensor of the same dimensions.",
+      "id": "simultaneous-minima",
+      "lean_fragment": "def BFKTripartiteMEC.InMEC {d1 d2 d3 : ℕ} (v : BFKTripartiteMEC.State d1 d2 d3) : Prop :=\n  ∀ w : BFKTripartiteMEC.State d1 d2 d3,\n    BFKTripartiteMEC.n1 v ≤ BFKTripartiteMEC.n1 w ∧\n    BFKTripartiteMEC.n2 v ≤ BFKTripartiteMEC.n2 w ∧\n    BFKTripartiteMEC.n3 v ≤ BFKTripartiteMEC.n3 w ∧\n    BFKTripartiteMEC.n123 v ≤ BFKTripartiteMEC.n123 w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $L(v)$ be the number of nonzero coordinates of $v$ in the chosen basis.",
+      "id": "coordinate-length",
+      "lean_fragment": "noncomputable def BFKTripartiteMEC.coordSupport {d1 d2 d3 : ℕ} (v : BFKTripartiteMEC.State d1 d2 d3) :\n    Finset (Fin d1 × Fin d2 × Fin d3) := by\n  classical\n  exact Finset.univ.filter (fun p => v p ≠ 0)\n\nnoncomputable def BFKTripartiteMEC.length {d1 d2 d3 : ℕ} (v : BFKTripartiteMEC.State d1 d2 d3) : ℕ :=\n  (BFKTripartiteMEC.coordSupport v).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the following bound valid for every $d_1,d_2,d_3\\ge 3$ and every $v\\in C_D$?\n\n$$L(v)\\ge d_1+d_2+d_3-2.$$\n\nThis is the lower-bound half of the third clause of Conjecture III.4, which predicts that the minimum length in $C_D$ is $d_1+d_2+d_3-2$.",
+      "id": "universal-lower-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (d1 d2 d3 : ℕ),\n    3 ≤ d1 →\n    3 ≤ d2 →\n    3 ≤ d3 →\n    ∀ v : BFKTripartiteMEC.State d1 d2 d3,\n      BFKTripartiteMEC.InMEC v →\n      d1 + d2 + d3 - 2 ≤ BFKTripartiteMEC.length v",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-129ee346b12b454bdb426190f94193bad26efe82",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition isolates the universal lower bound implied by the third clause and makes all four tripartite invariants and the coordinate count explicit.",
+      "credit": "Roman V. Buniy, Robert P. Feger, and Thomas W. Kephart proposed the minimum equality in the 2022 preprint. The TrureTuring team later formalized the refutation of this lower-bound implication.",
+      "motivation": "The minimum coordinate length measures how few product-basis coefficients can support a state whose entanglement invariants simultaneously take their minimum values.",
+      "statement": "Write $D=(d_1,d_2,d_3)$ and let $v=(v_{ijk})$ be the coordinate array of a vector in $\\mathbb C^{d_1}\\otimes\\mathbb C^{d_2}\\otimes\\mathbb C^{d_3}$. Define $n_1(v),n_2(v),n_3(v)$ as the dimensions of the kernels of the three complex-linear contractions\n\n$$x\\mapsto\\Bigl(\\sum_i v_{ijk}x_i\\Bigr)_{j,k},\\qquad y\\mapsto\\Bigl(\\sum_j v_{ijk}y_j\\Bigr)_{i,k},\\qquad w\\mapsto\\Bigl(\\sum_k v_{ijk}w_k\\Bigr)_{i,j}.$$\n\nDefine $n_{1,2,3}(v)$ as the dimension of the space of complex arrays $z=(z_{ijk})$ satisfying all three families of equations\n\n$$\\sum_{j,k} v_{ajk}z_{bjk}=0,\\qquad \\sum_{i,k} v_{iak}z_{ibk}=0,\\qquad \\sum_{i,j} v_{ija}z_{ijb}=0.$$\n\nIn each family, $a$ and $b$ independently range over the indices of the factor being retained. The maximally entangled class $C_D$ consists of the vectors $v$ for which each of the four invariants is at most its corresponding value at every complex tensor of the same dimensions. Let $L(v)$ be the number of nonzero coordinates of $v$ in the chosen basis.\n\nIs the following bound valid for every $d_1,d_2,d_3\\ge 3$ and every $v\\in C_D$?\n\n$$L(v)\\ge d_1+d_2+d_3-2.$$\n\nThis is the lower-bound half of the third clause of Conjecture III.4, which predicts that the minimum length in $C_D$ is $d_1+d_2+d_3-2$.",
+      "title": "Buniy–Feger–Kephart Conjecture III.4 on the length of tripartite maximally entangled states (lower bound, dimensions at least three)"
+    },
+    "zh": {
+      "contribution": "冻结命题录入猜想 III.4 第三款推出的全称下界，并明确写出三体情形的四个核维数及非零坐标计数。",
+      "credit": "Roman V. Buniy、Robert P. Feger 和 Thomas W. Kephart 在 2022 年预印本中提出最短长度等式。TrureTuring 团队随后给出该下界推论的形式化否证。",
+      "motivation": "最短坐标长度刻画一个使全部纠缠不变量同时最小的态至少需要多少个非零的张量积基系数。",
+      "statement": "记 $D=(d_1,d_2,d_3)$，设 $v=(v_{ijk})$ 是 $\\mathbb C^{d_1}\\otimes\\mathbb C^{d_2}\\otimes\\mathbb C^{d_3}$ 中一个向量的坐标阵列。令 $n_1(v),n_2(v),n_3(v)$ 依次为以下三个复线性缩并映射的核的维数。\n\n$$x\\mapsto\\Bigl(\\sum_i v_{ijk}x_i\\Bigr)_{j,k},\\qquad y\\mapsto\\Bigl(\\sum_j v_{ijk}y_j\\Bigr)_{i,k},\\qquad w\\mapsto\\Bigl(\\sum_k v_{ijk}w_k\\Bigr)_{i,j}.$$\n\n令 $n_{1,2,3}(v)$ 为同时满足以下三族方程的复数阵列 $z=(z_{ijk})$ 所成空间的维数。\n\n$$\\sum_{j,k} v_{ajk}z_{bjk}=0,\\qquad \\sum_{i,k} v_{iak}z_{ibk}=0,\\qquad \\sum_{i,j} v_{ija}z_{ijb}=0.$$\n\n在每族方程中，$a$ 和 $b$ 各自遍历所保留因子的指标集。最大纠缠类 $C_D$ 由四个不变量同时达到各自最小值的向量组成，即对任意同维数的复张量，$v$ 的每个不变量都不超过该张量的对应值。记 $L(v)$ 为 $v$ 在所选基下的非零坐标数。\n\n对任意 $d_1,d_2,d_3\\ge 3$ 以及任意 $v\\in C_D$，以下不等式是否必然成立？\n\n$$L(v)\\ge d_1+d_2+d_3-2.$$\n\n这是猜想 III.4 第三款的下界半边。该款猜测 $C_D$ 中的最小长度为 $d_1+d_2+d_3-2$。",
+      "title": "Buniy–Feger–Kephart 猜想 III.4：三个维数均至少为三时的最大纠缠态长度下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-215151-0EAC-BFKTripartiteMECLengthLowerBound",
+  "review_scope": {
+    "boundary_cases": "All three inequalities are inclusive. The dimensions may be equal or unequal, and the symmetry stated on page 13 allows arbitrary permutations.",
+    "correspondence": {
+      "conclusion": "Every such tensor has coordinate length at least the sum of its three local dimensions minus two, the bound implied by the conjectured minimum.",
+      "correspondence": "Finite complex arrays, three single-axis kernels, one joint kernel, the four pointwise comparisons and finite support cardinality implement the reviewed manuscript.",
+      "definitions": "Eq. (1) and the text before Eq. (2) give product coordinates and length. Appendix A gives the four kernel dimensions, and Definition II.1 imposes their simultaneous minimization.",
+      "hypotheses": "The three factor dimensions are integers at least three and the tensor belongs to the maximally entangled class at those dimensions.",
+      "reviewer": "site-review-khCUIJoAKNoQ3J-huYV_1bRts90D1dsWHuBmyPt7mrA",
+      "scope": "The registered direction is the universal lower bound. The source proposes a minimum equality, and its upper-bound existence direction and the dimension-two cases have independent coordinates.",
+      "source_statement": "The third clause of Conjecture III.4 on page 18 of arXiv:2210.07618v1 sets the tripartite class minimum to the sum of the dimensions minus two when all three are at least three."
+    },
+    "dependencies": "The mathematical source dependencies are Eq. (1), Definition II.1, the definition of L_D at Eq. (2), Appendix A (A1)–(A6), and the third clause of Conjecture III.4.",
+    "domains": "The target ranges over three natural-number sizes and all arrays on the product of their finite index sets with entries in the complex numbers.",
+    "nonvacuity": "Table XII contains an admitted example at (3, 3, 3). The pinned follow-up gives a class member at (3, 3, 7) and shows why the registered bound fails.",
+    "preparer": "site-publication-129ee346b12b454bdb426190f94193bad26efe82",
+    "reviewer": "site-review-khCUIJoAKNoQ3J-huYV_1bRts90D1dsWHuBmyPt7mrA",
+    "source_sha256": "479307208da2e78f376baed73fd3fce5e35559f2b66e1a1269d0175f0ffebefe",
+    "target_digest": "a47495d7cb9ff4ddb125baaafdd955745a53f4aad7bd1a79fa5a50da86381790"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Roman V. Buniy",
+      "Robert P. Feger",
+      "Thomas W. Kephart"
+    ],
+    "locator": "arXiv:2210.07618v1, §III.C, p. 18, Conjecture III.4, third clause, the lower-bound implication of the displayed equality for all three dimensions at least 3.",
+    "path": "README.md",
+    "prior_credit": "Buniy, Feger, and Kephart formulated the conjectural minimum and reported the examples in Table XII. The TrureTuring team formalized a refutation of its all-dimensions-at-least-three lower bound by exhibiting a length-nine member of the maximally entangled class at dimensions (3, 3, 7), where the conjectured minimum is eleven.",
+    "revision": "129ee346b12b454bdb426190f94193bad26efe82",
+    "sha256": "479307208da2e78f376baed73fd3fce5e35559f2b66e1a1269d0175f0ffebefe"
+  },
+  "source_digest": "479307208da2e78f376baed73fd3fce5e35559f2b66e1a1269d0175f0ffebefe",
+  "sources": {
+    "README.md": {
+      "sha256": "479307208da2e78f376baed73fd3fce5e35559f2b66e1a1269d0175f0ffebefe"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Complex.Basic\nimport Mathlib.LinearAlgebra.Dimension.Finite\n\nopen scoped BigOperators\n\n/- Complex tensor coordinates and kernel dimensions from Appendix A, (A1)–(A6).\n   Definition II.1 specifies the class. Equation (2) uses coordinate length. -/\nabbrev BFKTripartiteMEC.State (d1 d2 d3 : ℕ) :=\n  (Fin d1 × Fin d2 × Fin d3) → ℂ\n\nnoncomputable def BFKTripartiteMEC.flat1 {d1 d2 d3 : ℕ} (v : BFKTripartiteMEC.State d1 d2 d3) :\n    (Fin d1 → ℂ) →ₗ[ℂ] ((Fin d2 × Fin d3) → ℂ) :=\n  LinearMap.pi fun (jk : Fin d2 × Fin d3) =>\n    ∑ i : Fin d1,\n      v (i, jk.1, jk.2) •\n        (LinearMap.proj i : (Fin d1 → ℂ) →ₗ[ℂ] ℂ)\n\nnoncomputable def BFKTripartiteMEC.flat2 {d1 d2 d3 : ℕ} (v : BFKTripartiteMEC.State d1 d2 d3) :\n    (Fin d2 → ℂ) →ₗ[ℂ] ((Fin d1 × Fin d3) → ℂ) :=\n  LinearMap.pi fun (ik : Fin d1 × Fin d3) =>\n    ∑ j : Fin d2,\n      v (ik.1, j, ik.2) •\n        (LinearMap.proj j : (Fin d2 → ℂ) →ₗ[ℂ] ℂ)\n\nnoncomputable def BFKTripartiteMEC.flat3 {d1 d2 d3 : ℕ} (v : BFKTripartiteMEC.State d1 d2 d3) :\n    (Fin d3 → ℂ) →ₗ[ℂ] ((Fin d1 × Fin d2) → ℂ) :=\n  LinearMap.pi fun (ij : Fin d1 × Fin d2) =>\n    ∑ k : Fin d3,\n      v (ij.1, ij.2, k) •\n        (LinearMap.proj k : (Fin d3 → ℂ) →ₗ[ℂ] ℂ)\n\nnoncomputable def BFKTripartiteMEC.block1 {d1 d2 d3 : ℕ} (v : BFKTripartiteMEC.State d1 d2 d3) :\n    BFKTripartiteMEC.State d1 d2 d3 →ₗ[ℂ] ((Fin d1 × Fin d1) → ℂ) :=\n  LinearMap.pi fun (ab : Fin d1 × Fin d1) =>\n    ∑ j : Fin d2, ∑ k : Fin d3,\n      v (ab.1, j, k) •\n        (LinearMap.proj (ab.2, j, k) :\n          BFKTripartiteMEC.State d1 d2 d3 →ₗ[ℂ] ℂ)\n\nnoncomputable def BFKTripartiteMEC.block2 {d1 d2 d3 : ℕ} (v : BFKTripartiteMEC.State d1 d2 d3) :\n    BFKTripartiteMEC.State d1 d2 d3 →ₗ[ℂ] ((Fin d2 × Fin d2) → ℂ) :=\n  LinearMap.pi fun (ab : Fin d2 × Fin d2) =>\n    ∑ i : Fin d1, ∑ k : Fin d3,\n      v (i, ab.1, k) •\n        (LinearMap.proj (i, ab.2, k) :\n          BFKTripartiteMEC.State d1 d2 d3 →ₗ[ℂ] ℂ)\n\nnoncomputable def BFKTripartiteMEC.block3 {d1 d2 d3 : ℕ} (v : BFKTripartiteMEC.State d1 d2 d3) :\n    BFKTripartiteMEC.State d1 d2 d3 →ₗ[ℂ] ((Fin d3 × Fin d3) → ℂ) :=\n  LinearMap.pi fun (ab : Fin d3 × Fin d3) =>\n    ∑ i : Fin d1, ∑ j : Fin d2,\n      v (i, j, ab.1) •\n        (LinearMap.proj (i, j, ab.2) :\n          BFKTripartiteMEC.State d1 d2 d3 →ₗ[ℂ] ℂ)\n\nnoncomputable def BFKTripartiteMEC.joint {d1 d2 d3 : ℕ} (v : BFKTripartiteMEC.State d1 d2 d3) :\n    BFKTripartiteMEC.State d1 d2 d3 →ₗ[ℂ]\n      (((Fin d1 × Fin d1) → ℂ) ×\n        (((Fin d2 × Fin d2) → ℂ) ×\n          ((Fin d3 × Fin d3) → ℂ))) :=\n  (BFKTripartiteMEC.block1 v).prod ((BFKTripartiteMEC.block2 v).prod (BFKTripartiteMEC.block3 v))\n\nnoncomputable def BFKTripartiteMEC.n1 {d1 d2 d3 : ℕ} (v : BFKTripartiteMEC.State d1 d2 d3) : ℕ :=\n  Module.finrank ℂ (LinearMap.ker (BFKTripartiteMEC.flat1 v))\n\nnoncomputable def BFKTripartiteMEC.n2 {d1 d2 d3 : ℕ} (v : BFKTripartiteMEC.State d1 d2 d3) : ℕ :=\n  Module.finrank ℂ (LinearMap.ker (BFKTripartiteMEC.flat2 v))\n\nnoncomputable def BFKTripartiteMEC.n3 {d1 d2 d3 : ℕ} (v : BFKTripartiteMEC.State d1 d2 d3) : ℕ :=\n  Module.finrank ℂ (LinearMap.ker (BFKTripartiteMEC.flat3 v))\n\nnoncomputable def BFKTripartiteMEC.n123 {d1 d2 d3 : ℕ} (v : BFKTripartiteMEC.State d1 d2 d3) : ℕ :=\n  Module.finrank ℂ (LinearMap.ker (BFKTripartiteMEC.joint v))\n\ndef BFKTripartiteMEC.InMEC {d1 d2 d3 : ℕ} (v : BFKTripartiteMEC.State d1 d2 d3) : Prop :=\n  ∀ w : BFKTripartiteMEC.State d1 d2 d3,\n    BFKTripartiteMEC.n1 v ≤ BFKTripartiteMEC.n1 w ∧\n    BFKTripartiteMEC.n2 v ≤ BFKTripartiteMEC.n2 w ∧\n    BFKTripartiteMEC.n3 v ≤ BFKTripartiteMEC.n3 w ∧\n    BFKTripartiteMEC.n123 v ≤ BFKTripartiteMEC.n123 w\n\nnoncomputable def BFKTripartiteMEC.coordSupport {d1 d2 d3 : ℕ} (v : BFKTripartiteMEC.State d1 d2 d3) :\n    Finset (Fin d1 × Fin d2 × Fin d3) := by\n  classical\n  exact Finset.univ.filter (fun p => v p ≠ 0)\n\nnoncomputable def BFKTripartiteMEC.length {d1 d2 d3 : ℕ} (v : BFKTripartiteMEC.State d1 d2 d3) : ℕ :=\n  (BFKTripartiteMEC.coordSupport v).card\n\n/-- Conjecture III.4, third clause, lower bound when all three dimensions are at least 3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d1 d2 d3 : ℕ),\n    3 ≤ d1 →\n    3 ≤ d2 →\n    3 ≤ d3 →\n    ∀ v : BFKTripartiteMEC.State d1 d2 d3,\n      BFKTripartiteMEC.InMEC v →\n      d1 + d2 + d3 - 2 ≤ BFKTripartiteMEC.length v\n",
+    "state": "preparing",
+    "target_digest": "a47495d7cb9ff4ddb125baaafdd955745a53f4aad7bd1a79fa5a50da86381790"
+  },
+  "target_id": "proposition"
+}

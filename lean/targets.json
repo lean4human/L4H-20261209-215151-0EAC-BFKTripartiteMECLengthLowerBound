@@ -24,6 +24,30 @@
           "value": "这一下界检验三个局部维数独立变化时，最大纠缠态的张量积基展开至少需要多少个非零系数。"
         }
       },
+      "review": {
+        "boundary_cases": "All three inequalities are inclusive. The dimensions may be equal or unequal, and the symmetry stated on page 13 allows arbitrary permutations.",
+        "correspondence": {
+          "conclusion": "Every such tensor has coordinate length at least the sum of its three local dimensions minus two, the bound implied by the conjectured minimum.",
+          "correspondence": "Finite complex arrays, three single-axis kernels, one joint kernel, the four pointwise comparisons and finite support cardinality implement the reviewed manuscript.",
+          "definitions": "Eq. (1) and the text before Eq. (2) give product coordinates and length. Appendix A gives the four kernel dimensions, and Definition II.1 imposes their simultaneous minimization.",
+          "hypotheses": "The three factor dimensions are integers at least three and the tensor belongs to the maximally entangled class at those dimensions.",
+          "reviewer": "site-review-khCUIJoAKNoQ3J-huYV_1bRts90D1dsWHuBmyPt7mrA",
+          "scope": "The registered direction is the universal lower bound. The source proposes a minimum equality, and its upper-bound existence direction and the dimension-two cases have independent coordinates.",
+          "source_statement": "The third clause of Conjecture III.4 on page 18 of arXiv:2210.07618v1 sets the tripartite class minimum to the sum of the dimensions minus two when all three are at least three."
+        },
+        "dependencies": "The mathematical source dependencies are Eq. (1), Definition II.1, the definition of L_D at Eq. (2), Appendix A (A1)–(A6), and the third clause of Conjecture III.4.",
+        "domains": "The target ranges over three natural-number sizes and all arrays on the product of their finite index sets with entries in the complex numbers.",
+        "evidence": {
+          "audit_sha256": "8c1c08044ebc3a960476d107ca2a7d7b95c0023aa0d15a6619ca6142babc1ef9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fcfb432bef739bb7e5a67563cfc0a82b720f5987f6fb3c68ddb71a0cf0445db8"
+        },
+        "nonvacuity": "Table XII contains an admitted example at (3, 3, 3). The pinned follow-up gives a class member at (3, 3, 7) and shows why the registered bound fails.",
+        "preparer": "site-publication-129ee346b12b454bdb426190f94193bad26efe82",
+        "reviewer": "site-review-khCUIJoAKNoQ3J-huYV_1bRts90D1dsWHuBmyPt7mrA",
+        "source_sha256": "479307208da2e78f376baed73fd3fce5e35559f2b66e1a1269d0175f0ffebefe",
+        "target_digest": "a47495d7cb9ff4ddb125baaafdd955745a53f4aad7bd1a79fa5a50da86381790"
+      },
       "source": {
         "authors": [
           "Roman V. Buniy",
@@ -36,7 +60,7 @@
         "revision": "129ee346b12b454bdb426190f94193bad26efe82",
         "sha256": "479307208da2e78f376baed73fd3fce5e35559f2b66e1a1269d0175f0ffebefe"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a47495d7cb9ff4ddb125baaafdd955745a53f4aad7bd1a79fa5a50da86381790"
     }
   }

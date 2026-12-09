@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-215151-0EAC-BFKTripartiteMECLengthLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Write $D=(d_1,d_2,d_3)$ and let $v=(v_{ijk})$ be the coordinate array of a vector in $\\mathbb C^{d_1}\\otimes\\mathbb C^{d_2}\\otimes\\mathbb C^{d_3}$. Define $n_1(v),n_2(v),n_3(v)$ as the dimensions of the kernels of the three complex-linear contractions\n\n$$x\\mapsto\\Bigl(\\sum_i v_{ijk}x_i\\Bigr)_{j,k},\\qquad y\\mapsto\\Bigl(\\sum_j v_{ijk}y_j\\Bigr)_{i,k},\\qquad w\\mapsto\\Bigl(\\sum_k v_{ijk}w_k\\Bigr)_{i,j}.$$\n\nDefine $n_{1,2,3}(v)$ as the dimension of the space of complex arrays $z=(z_{ijk})$ satisfying all three families of equations\n\n$$\\sum_{j,k} v_{ajk}z_{bjk}=0,\\qquad \\sum_{i,k} v_{iak}z_{ibk}=0,\\qquad \\sum_{i,j} v_{ija}z_{ijb}=0.$$\n\nIn each family, $a$ and $b$ independently range over the indices of the factor being retained. The maximally entangled class $C_D$ consists of the vectors $v$ for which each of the four invariants is at most its corresponding value at every complex tensor of the same dimensions. Let $L(v)$ be the number of nonzero coordinates of $v$ in the chosen basis.\n\nIs the following bound valid for every $d_1,d_2,d_3\\ge 3$ and every $v\\in C_D$?\n\n$$L(v)\\ge d_1+d_2+d_3-2.$$\n\nThis is the lower-bound half of the third clause of Conjecture III.4, which predicts that the minimum length in $C_D$ is $d_1+d_2+d_3-2$.",
+          "title": "Buniy–Feger–Kephart Conjecture III.4 on the length of tripartite maximally entangled states (lower bound, dimensions at least three)",
+          "value": "The bound tests how few nonzero product-basis coefficients a maximally entangled state can have when the three local dimensions vary independently."
+        },
+        "zh": {
+          "statement": "记 $D=(d_1,d_2,d_3)$，设 $v=(v_{ijk})$ 是 $\\mathbb C^{d_1}\\otimes\\mathbb C^{d_2}\\otimes\\mathbb C^{d_3}$ 中一个向量的坐标阵列。令 $n_1(v),n_2(v),n_3(v)$ 依次为以下三个复线性缩并映射的核的维数。\n\n$$x\\mapsto\\Bigl(\\sum_i v_{ijk}x_i\\Bigr)_{j,k},\\qquad y\\mapsto\\Bigl(\\sum_j v_{ijk}y_j\\Bigr)_{i,k},\\qquad w\\mapsto\\Bigl(\\sum_k v_{ijk}w_k\\Bigr)_{i,j}.$$\n\n令 $n_{1,2,3}(v)$ 为同时满足以下三族方程的复数阵列 $z=(z_{ijk})$ 所成空间的维数。\n\n$$\\sum_{j,k} v_{ajk}z_{bjk}=0,\\qquad \\sum_{i,k} v_{iak}z_{ibk}=0,\\qquad \\sum_{i,j} v_{ija}z_{ijb}=0.$$\n\n在每族方程中，$a$ 和 $b$ 各自遍历所保留因子的指标集。最大纠缠类 $C_D$ 由四个不变量同时达到各自最小值的向量组成，即对任意同维数的复张量，$v$ 的每个不变量都不超过该张量的对应值。记 $L(v)$ 为 $v$ 在所选基下的非零坐标数。\n\n对任意 $d_1,d_2,d_3\\ge 3$ 以及任意 $v\\in C_D$，以下不等式是否必然成立？\n\n$$L(v)\\ge d_1+d_2+d_3-2.$$\n\n这是猜想 III.4 第三款的下界半边。该款猜测 $C_D$ 中的最小长度为 $d_1+d_2+d_3-2$。",
+          "title": "Buniy–Feger–Kephart 猜想 III.4：三个维数均至少为三时的最大纠缠态长度下界",
+          "value": "这一下界检验三个局部维数独立变化时，最大纠缠态的张量积基展开至少需要多少个非零系数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Roman V. Buniy",
+          "Robert P. Feger",
+          "Thomas W. Kephart"
+        ],
+        "locator": "arXiv:2210.07618v1, §III.C, p. 18, Conjecture III.4, third clause, the lower-bound implication of the displayed equality for all three dimensions at least 3.",
+        "path": "README.md",
+        "prior_credit": "Buniy, Feger, and Kephart formulated the conjectural minimum and reported the examples in Table XII. The TrureTuring team formalized a refutation of its all-dimensions-at-least-three lower bound by exhibiting a length-nine member of the maximally entangled class at dimensions (3, 3, 7), where the conjectured minimum is eleven.",
+        "revision": "129ee346b12b454bdb426190f94193bad26efe82",
+        "sha256": "479307208da2e78f376baed73fd3fce5e35559f2b66e1a1269d0175f0ffebefe"
+      },
+      "state": "preparing",
+      "target_digest": "a47495d7cb9ff4ddb125baaafdd955745a53f4aad7bd1a79fa5a50da86381790"
+    }
+  }
 }
